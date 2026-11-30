@@ -318,7 +318,7 @@ function flowsSvg(c){
   return s+'</svg>';
 }
 // 재선정 일시 중단 여부(원본의 재선정 순위 기록이 재개되면 false)
-const RR_PAUSED=true;
+const RR_PAUSED=false;
 // 상태 표시: 재선정 완료 / 오전 순위 확정 / 산정 중 / 잠정안 / 종료
 function header(){
   const d=DOCS.p; if(!d){$('sub').textContent='';$('st').hidden=true;return;}
