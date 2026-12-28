@@ -317,8 +317,9 @@ function flowsSvg(c){
   s+=`<text x="${W-pad.r+6}" y="${pad.t+6}" fill="#8b919c" font-size="12">+${m.toFixed(0)}억</text><text x="${W-pad.r+6}" y="${H-14}" fill="#8b919c" font-size="12">−${m.toFixed(0)}억</text><text x="${W-pad.r}" y="${H-2}" fill="#8b919c" font-size="12" text-anchor="end">${n}일 순매수(억 원)</text>`;
   return s+'</svg>';
 }
-// 재선정 일시 중단 여부(원본의 재선정 순위 기록이 재개되면 false)
-const RR_PAUSED=false;
+// 재선정 일시 중단 기간의 마지막 날(KST, YYYYMMDD). 이 날짜 이후 자동 해제
+const RR_PAUSE_UNTIL='20270114';
+const RR_PAUSED=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'')<=RR_PAUSE_UNTIL;
 // 상태 표시: 재선정 완료 / 오전 순위 확정 / 산정 중 / 잠정안 / 종료
 function header(){
   const d=DOCS.p; if(!d){$('sub').textContent='';$('st').hidden=true;return;}
