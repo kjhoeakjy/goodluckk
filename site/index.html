@@ -331,6 +331,7 @@ function header(){
   const g=String(d.gen||'').replace(/[^0-9]/g,''), gl=g.length>=12?`${g.slice(4,6)}.${g.slice(6,8)} ${g.slice(8,10)}:${g.slice(10,12)} 산출`:'';
   const calc=wk&&hm>=435+sh&&hm<570+sh;  // 07:15~09:30 최종안 산정 시간대
   let txt, c='';
+  $('rrp').hidden=!(RR_PAUSED&&!(td===today&&d.rr));  // 당일 재선정 기록이 있으면 중단 안내 숨김
   if(td===today&&d.rr){txt='재선정 완료 · 최종 순위';c='final';}
   else if(td===today&&d.final!==false){
     if(RR_PAUSED){txt='최종 순위 · 오전 순위 기준';c='final';}
