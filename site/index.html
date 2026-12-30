@@ -189,7 +189,7 @@ th.l{text-align:left}
         <tr><td>08:58 이후</td><td>재선정 순위(최대 10종목) 우선, 이후 순위는 오전 순위 유지</td></tr>
       </table></div>
       <div class="ev" style="margin-top:10px">재선정 순위는 개장 직전 예상 시가를 반영한 순위.</div>
-      <div class="ev" id="rrp" style="margin-top:6px;color:#e0b64d" hidden>08:58 재선정은 현재 일시 중단. 중단 기간의 순위는 오전 순위 기준.</div>
+      <div class="ev" id="rrp" style="margin-top:6px;color:#e0b64d" hidden>금일 08:58 재선정 미실시. 금일 순위는 오전 순위 기준.</div>
     </section>
     <section>
       <h2>상태 표시</h2>
@@ -318,7 +318,7 @@ function flowsSvg(c){
   return s+'</svg>';
 }
 // 재선정 일시 중단 기간의 마지막 날(KST, YYYYMMDD). 이 날짜 이후 자동 해제
-const RR_PAUSE_UNTIL='20270114';
+const RR_PAUSE_UNTIL='20261229';
 const RR_PAUSED=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'')<=RR_PAUSE_UNTIL;
 // 상태 표시: 재선정 완료 / 오전 순위 확정 / 산정 중 / 잠정안 / 종료
 function header(){
@@ -331,7 +331,8 @@ function header(){
   const g=String(d.gen||'').replace(/[^0-9]/g,''), gl=g.length>=12?`${g.slice(4,6)}.${g.slice(6,8)} ${g.slice(8,10)}:${g.slice(10,12)} 산출`:'';
   const calc=wk&&hm>=435+sh&&hm<570+sh;  // 07:15~09:30 최종안 산정 시간대
   let txt, c='';
-  $('rrp').hidden=!(RR_PAUSED&&!(td===today&&d.rr));  // 당일 재선정 기록이 있으면 중단 안내 숨김
+  // 재선정 미실시 안내: 당일 재선정 기록이 없는 날(중단 기간 또는 재선정 시각 경과 후)에 한해 표시
+  $('rrp').hidden=!(td===today&&d.final!==false&&!d.rr&&(RR_PAUSED||(wk&&hm>=545+sh)));
   if(td===today&&d.rr){txt='재선정 완료 · 최종 순위';c='final';}
   else if(td===today&&d.final!==false){
     if(RR_PAUSED){txt='최종 순위 · 오전 순위 기준';c='final';}
